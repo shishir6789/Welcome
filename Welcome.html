@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Welcome Animation - Curly Font Style</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #050819 0%, #000000 100%);
+      font-family: "Dancing Script", cursive;
+      overflow: hidden;
+    }
+
+    .main-text {
+      font-size: 72px;
+      font-weight: 700;
+      background: linear-gradient(270deg, #ff6ec7, #6ee7b7, #60a5fa, #a78bfa, #f472b6);
+      background-size: 1000% 1000%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: colorShift 8s ease infinite, glow 3s ease-in-out infinite alternate, floatText 5s ease-in-out infinite;
+      text-align: center;
+      letter-spacing: 3px;
+    }
+
+    .sub-text {
+      font-size: 24px;
+      color: rgba(255,255,255,0.9);
+      margin-top: 25px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 2s ease forwards 2s, glowSub 4s ease-in-out infinite alternate;
+    }
+
+    /* Animations */
+    @keyframes colorShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #ff6ec7, 0 0 20px #6ee7b7, 0 0 40px #60a5fa; }
+      to { text-shadow: 0 0 25px #f472b6, 0 0 60px #a78bfa, 0 0 80px #6ee7b7; }
+    }
+
+    @keyframes glowSub {
+      from { text-shadow: 0 0 5px #60a5fa; }
+      to { text-shadow: 0 0 20px #ff6ec7; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatText {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @media (max-width: 768px) {
+      .main-text { font-size: 46px; }
+      .sub-text { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-text">Welcome to my profile</div>
+  <div class="sub-text">✨ Thanks for visiting — connect with me</div>
+</body>
+</html>
